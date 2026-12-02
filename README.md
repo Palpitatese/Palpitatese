@@ -1,20 +1,19 @@
-# 嵌入式
+##嵌入式
 
 ESP32 系列的项目，从裸机驱动到端侧模型推理和云端看板。
-每个概念单独开一个，作为学习过程的记录，主线项目在下面单独列出。
 
-## 主线项目
+## 两项目
 
 | 项目                                                                       | 内容                                                                                                        |
 | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| **[esp32-fall-detect](https://github.com/Palpitatese/esp32-fall-detect)** | 腕戴式跌倒检测（ESP32-S3 + MPU6050）：1D-CNN 四类姿态识别 + 冲击/静止双重门限。真摔召回 **88.9%**，全天佩戴误报 **0.32 次/小时**，含完整固件、云端看板与实测数据 |
-| **[esp32-sensor](https://github.com/Palpitatese/24_Web)**                       | 物联网监控后台：Flask + Socket.IO + MQTT + SQLite，部署在阿里云，全链数据上云与可视化                                              |
+| **[esp32-fall-detect](https://github.com/Palpitatese/esp32-fall-detect)** | 腕戴式跌倒检测（ESP32-S3 + MPU6050）：1D-CNN 四类姿态识别 + 冲击/静止双重门限。真摔召回 **88.9%**，连续佩戴9小时误报 0.32 次/小时，含固件、云端上报与实测数据记录 |
+| **[esp32-sensor](https://github.com/Palpitatese/24_Web)**                       | 温湿度采集 + 物联网监控：Flask + Socket.IO + MQTT + SQLite，云端部署在阿里云服务器，全链数据上云与数据可视化                                              |
 
 ## 记录
 
-是当时的快照，非最终形态。
+是当时的学习记录，并非最终形态。
 
-### 实时系统 FreeRTOS与传感器
+##实时系统 FreeRTOS与传感器
 
 | 仓库                                                       | 学到什么                           |
 | -------------------------------------------------------- | ------------------------------ |
@@ -22,9 +21,9 @@ ESP32 系列的项目，从裸机驱动到端侧模型推理和云端看板。
 | [04_freertos](https://github.com/Palpitatese/04_freertos) | 任务的挂起与恢复                       |
 | [05_freertos](https://github.com/Palpitatese/05_freertos) | 类似防近视报警器：光敏 + 超声波 + 蜂鸣器 + 一键开关 |
 | [06_freeRTOS](https://github.com/Palpitatese/06_freeRTOS) | 二值信号量 / 计数信号量的任务间同步            |
-| [08_-MQTT-](https://github.com/Palpitatese/08_-MQTT-)     | 架构重构：把单线程代码拆成"生产者/消费者"双任务      |
+| [08_-MQTT-](https://github.com/Palpitatese/08_-MQTT-)     | 架构拆分：把单线程代码拆成"生产者/消费者"双任务      |
 
-### WiFi / MQTT
+### WiFi/MQTT
 
 | 仓库                                                                       | 学到什么                       |
 | ------------------------------------------------------------------------ | -------------------------- |
@@ -34,22 +33,20 @@ ESP32 系列的项目，从裸机驱动到端侧模型推理和云端看板。
 | [15_wifi-mqtt](https://github.com/Palpitatese/15_wifi-mqtt)               | 断网主动重连 + 离线遗嘱消息            |
 | [22_wifi-mqtt-bme280](https://github.com/Palpitatese/22_wifi-mqtt-bme280) | 大main.c 拆成独立模块组件，h暴露接口、c隐藏 |
 
-传感器驱动
+传感器的驱动
 
 | 仓库                                                     | 学到什么                                |
 | ------------------------------------------------------ | ----------------------------------- |
-| [07_I2C](https://github.com/Palpitatese/07_I2C)         | 独立驱动 BME280：I2C 读芯片 ID、校准参数、原始数据    |
-| [30_mpu6050](https://github.com/Palpitatese/30_mpu6050) | MPU6050 组件化：I2C 通信、数据拼接、单位换算、独立采集任务 |
+| [07_I2C](https://github.com/Palpitatese/07_I2C)         | 驱动 BME280：I2C 读芯片 ID、校准参数、原始数据    |
+| [30_mpu6050](https://github.com/Palpitatese/30_mpu6050) | 驱动MPU6050并组件化：I2C 通信、数据拼接、单位换算、独立采集任务 |
 
-架构与工程化
+架构与工程
 
 | 仓库                                                     | 学到什么                                    |
 | ------------------------------------------------------ | --------------------------------------- |
-| [20_-](https://github.com/Palpitatese/20_-)             | 尝试手写环形缓冲区                               |
+| [20_-](https://github.com/Palpitatese/20_-)             | 尝试写环形缓冲区                               |
 | [21](https://github.com/Palpitatese/21)                 | 命令表与命令解析器                               |
 | [23_ota-](https://github.com/Palpitatese/23_ota-)       | 16MB Flash 双 OTA 分区、ota_mgr 组件、后台独立下载任务 |
-| [25_storage](https://github.com/Palpitatese/25_storage) | 断网本地缓存 + 网络恢复后自动补发                      |
+| [25_storage](https://github.com/Palpitatese/25_storage) | 断网本地缓存 + 网络恢复后独立任务自动补发                      |
 
 ---
-
-> 学习记录类仓库为阶段性实验快照，主线项目请直接看 `esp32-fall-detect`。
